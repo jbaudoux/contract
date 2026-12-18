@@ -422,9 +422,12 @@ class ContractLine(models.Model):
             else:
                 if not rec.date_end or rec.date_end > date_end:
                     old_date_end = rec.date_end
+                    recurring_next_date = rec.recurring_next_date
                     rec.write(
                         rec._prepare_value_for_stop(date_end, manual_renew_needed)
                     )
+                    # Recover the lost next invoicing date
+                    rec.recurring_next_date = recurring_next_date
                     if post_message:
                         msg = Markup(
                             _(
